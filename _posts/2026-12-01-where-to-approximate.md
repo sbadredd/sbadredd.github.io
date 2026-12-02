@@ -3,12 +3,12 @@ layout: post
 title: Where to Approximate in Neurosymbolic Inference?
 date: 2026-12-01 12:00:00+0100
 description: A bottom-up view of approximate compilation for neurosymbolic inference, instantiated with Tensor Trains.
-tags: neurosymbolic tensor-trains knowledge-compilation ICML
+tags: neurosymbolic tensor-trains knowledge-compilation NeurIPS
 categories: research
 related_posts: false
 ---
 
-**Workshop paper:** [CoLoRAI @ ICML 2026](https://grigoris.ece.wisc.edu/workshops/colorai-icml-2026/)
+**Accepted at NeurIPS 2026.** Full paper: [arxiv.org/abs/2611.13862](https://arxiv.org/abs/2611.13862v1)
 
 Probabilistic reasoning with neural networks and constraints is crucial, but very hard! Can we find a compromise between computational cost and expressiveness?
 
