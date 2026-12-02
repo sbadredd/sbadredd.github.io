@@ -13,6 +13,7 @@
     --line:#E4E4E8; --line2:#C7C7CE;
     --pink:#C02879; --teal:#13A088; --prob:#3462B3; --logic:#B13877;
     --font:"Montserrat",system-ui,sans-serif;
+    --move:.75s; --fade:.35s;
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
@@ -24,30 +25,28 @@
   .stage{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;
     overflow:hidden;min-height:470px;display:flex;flex-direction:column;justify-content:center;position:relative}
   .frametitle{font-size:22px;font-weight:600;line-height:1.4;text-align:center;
-    flex:0 0 auto;height:140px;padding:6px 52px 14px;display:flex;align-items:flex-end;justify-content:center}
+    flex:0 0 auto;height:140px;padding:6px 52px 14px;display:flex;align-items:flex-end;justify-content:center;
+    transition:opacity var(--fade) ease}
+  .frametitle.out{opacity:0}
   .frametitle>div{width:100%}
   .frametitle em{font-style:normal;font-weight:600;color:var(--pink)}
   .prob{color:var(--prob)} .logic{color:var(--logic)} .teal{color:var(--teal)}
-  .scenes{flex:0 0 auto;height:400px;position:relative;overflow:hidden}
-  .frametitle,.scenes{transition:opacity .5s ease}
-  .stage.fading .frametitle,.stage.fading .scenes,.stage.fadingcap .frametitle{opacity:0}
-  .scene{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:10px 40px 40px}
-  .scene.on{display:flex}
-  .scene img{display:block;height:auto}
 
-  .row{display:flex;align-items:center;justify-content:center;gap:22px}
-  .col{display:flex;flex-direction:column;align-items:center;gap:8px}
-  .lab{font-size:17px;font-weight:600}
+  /* every figure and label lives once in .canvas and is placed per slide (magic move) */
+  .canvas{flex:0 0 auto;height:400px;position:relative;overflow:hidden}
+  .o{position:absolute;left:0;top:0;transform:translate(-50%,-50%);opacity:0;pointer-events:none;
+    transition:left var(--move) cubic-bezier(.45,0,.2,1),top var(--move) cubic-bezier(.45,0,.2,1),
+      width var(--move) cubic-bezier(.45,0,.2,1),opacity var(--fade) ease}
+  .o.still{transition:none}
+  img.o{display:block;height:auto}
+  .photo{border-radius:10px;border:1px solid var(--line)}
+  .lab{font-size:17px;font-weight:600;white-space:nowrap}
   .op{font-size:34px;font-weight:500;color:var(--muted)}
   .down{font-size:28px;font-weight:500;color:var(--teal);line-height:1}
-  .step{font-size:16px;font-weight:600;color:var(--muted)}
+  .step{font-size:16px;font-weight:600;color:var(--muted);white-space:nowrap}
   .step b{color:var(--teal)}
-  .photo{border-radius:10px;border:1px solid var(--line)}
-  .grid3{display:grid;grid-template-columns:auto auto auto;align-items:center;justify-items:center;column-gap:28px;row-gap:6px}
-  .grid3 .lab{grid-column:1 / span 3}
-  .sel{color:#F28C00}
 
-  .close{text-align:center;padding:10px 24px 30px}
+  .close{text-align:center;width:900px}
   .close h2{font-size:24px;font-weight:600;margin:0 0 18px}
   .pipe{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 22px}
   .pipe .box{font-size:15px;font-weight:600;border:1.5px solid var(--line2);border-radius:10px;padding:9px 14px;background:#F7F7F9}
@@ -69,96 +68,43 @@
   <div class="stage">
     <div class="frametitle"><div id="capTxt"></div></div>
     <div class="dots" id="dots"></div>
-    <div class="scenes">
-
-    <div class="scene" id="sceneSetup">
-      <img class="photo" src="apricot/street.png" alt="Street scene with detected traffic lights and a pedestrian" style="width:560px">
-    </div>
-
-    <div class="scene" id="sceneTensors">
-      <div class="row" style="gap:40px">
-        <img class="photo" src="apricot/street.png" alt="Street scene with detected traffic lights and a pedestrian" style="width:420px">
-        <div class="col" style="gap:10px">
-          <div class="lab prob">Probabilities</div>
-          <img src="apricot/dense_P.png" alt="Probability tensor over traffic light, pedestrian and action" style="width:360px">
-          <div class="lab logic">Rules</div>
-          <img src="apricot/dense_Phi.png" alt="Rules tensor: 1 where both rules hold, 0 elsewhere" style="width:360px">
-        </div>
-      </div>
-    </div>
-
-    <div class="scene" id="sceneProduct">
-      <div class="row" style="gap:26px">
-        <div class="col" style="gap:4px">
-          <img src="apricot/dense_P.png" alt="Probability tensor" style="width:310px">
-          <div class="op">*</div>
-          <img src="apricot/dense_Phi.png" alt="Rules tensor" style="width:310px">
-        </div>
-        <div class="op">=</div>
-        <img src="apricot/dense_P_times_Phi.png" alt="Product tensor: only the cells that satisfy the rules keep their probability" style="width:460px">
-      </div>
-    </div>
-
-    <div class="scene" id="sceneTT">
-      <div class="grid3">
-        <div class="lab prob">Probabilities</div>
-        <img src="apricot/dense_P_sel.png" alt="Probability tensor with the cell (red, pedestrian, go) highlighted" style="width:340px">
-        <div class="op">→</div>
-        <img src="apricot/tt_chain_P.png" alt="Rank-1 tensor train of the probabilities, evaluated at (red, pedestrian, go)" style="width:380px">
-        <div class="lab logic">Rules</div>
-        <img src="apricot/dense_Phi_sel.png" alt="Rules tensor with the cell (red, pedestrian, go) highlighted" style="width:340px">
-        <div class="op">→</div>
-        <img src="apricot/tt_chain.png" alt="Rank-2 tensor train of the rules, evaluated at (red, pedestrian, go)" style="width:370px">
-      </div>
-    </div>
-
-    <div class="scene" id="sceneDecompose">
-      <div class="row" style="gap:80px;align-items:flex-start">
-        <div class="col"><div class="lab logic">red → stop</div>
-          <img src="apricot/phi1.png" alt="Rule red implies stop as a 0/1 table" style="width:330px">
-          <div class="down">↓</div>
-          <img src="apricot/tt_chain_phi1.png" alt="Tensor train of the first rule" style="width:270px"></div>
-        <div class="col"><div class="lab logic">pedestrian → stop</div>
-          <img src="apricot/phi2.png" alt="Rule pedestrian implies stop as a 0/1 table" style="width:257px">
-          <div class="down">↓</div>
-          <img src="apricot/tt_chain_phi2.png" alt="Tensor train of the second rule" style="width:259px"></div>
-      </div>
-    </div>
-
-    <div class="scene" id="sceneMultiply">
-      <div class="col" style="gap:12px">
-        <div class="row" style="gap:18px">
-          <img src="apricot/tt_chain_phi1.png" alt="Tensor train of red implies stop" style="width:250px">
-          <div class="op">*</div>
-          <img src="apricot/tt_chain_phi2.png" alt="Tensor train of pedestrian implies stop" style="width:240px">
-        </div>
-        <div class="down">↓</div>
-        <img src="apricot/tt_chain_product_unrounded.png" alt="Product tensor train, computed in closed form" style="width:470px">
-      </div>
-    </div>
-
-    <div class="scene" id="sceneCompile">
-      <div class="col" style="gap:10px">
-        <img src="apricot/tt_chain_product_unrounded.png" alt="Product of the two rule tensor trains, before recompression" style="width:440px">
-        <div class="down">↓</div>
-        <div class="step"><b>recompress</b> approximately</div>
-        <img src="apricot/tt_chain_product_rounded.png" alt="Recompressed tensor train" style="width:547px">
-      </div>
-    </div>
-
-    <div class="scene" id="sceneClose">
-      <div class="close">
+    <div class="canvas" id="canvas">
+      <img class="o photo" data-id="street" src="apricot/street.png" alt="Street scene with detected traffic lights and a pedestrian">
+      <div class="o lab prob" data-id="labP">Probabilities</div>
+      <div class="o lab logic" data-id="labR">Rules</div>
+      <img class="o" data-id="P" src="apricot/dense_P.png" alt="Probability tensor over traffic light, pedestrian and action">
+      <img class="o" data-id="Psel" src="apricot/dense_P_sel.png" alt="">
+      <img class="o" data-id="Phi" src="apricot/dense_Phi.png" alt="Rules tensor: 1 where both rules hold, 0 elsewhere">
+      <img class="o" data-id="Phisel" src="apricot/dense_Phi_sel.png" alt="">
+      <div class="o op" data-id="star">*</div>
+      <div class="o op" data-id="eq">=</div>
+      <img class="o" data-id="prod" src="apricot/dense_P_times_Phi.png" alt="Product tensor: only the cells that satisfy the rules keep their probability">
+      <div class="o op" data-id="arr1">→</div>
+      <div class="o op" data-id="arr2">→</div>
+      <img class="o" data-id="ttP" src="apricot/tt_chain_P.png" alt="Rank-1 tensor train of the probabilities, at (red, pedestrian, go)">
+      <img class="o" data-id="tt" src="apricot/tt_chain.png" alt="Rank-2 tensor train of the rules, at (red, pedestrian, go)">
+      <div class="o lab logic" data-id="rule1">red → stop</div>
+      <div class="o lab logic" data-id="rule2">pedestrian → stop</div>
+      <img class="o" data-id="phi1" src="apricot/phi1.png" alt="Rule red implies stop as a 0/1 table">
+      <img class="o" data-id="phi2" src="apricot/phi2.png" alt="Rule pedestrian implies stop as a 0/1 table">
+      <div class="o down" data-id="down1">↓</div>
+      <div class="o down" data-id="down2">↓</div>
+      <img class="o" data-id="ttphi1" src="apricot/tt_chain_phi1.png" alt="Tensor train of red implies stop">
+      <img class="o" data-id="ttphi2" src="apricot/tt_chain_phi2.png" alt="Tensor train of pedestrian implies stop">
+      <div class="o op" data-id="star2">*</div>
+      <div class="o down" data-id="down3">↓</div>
+      <img class="o" data-id="unr" src="apricot/tt_chain_product_unrounded.png" alt="Product tensor train, computed in closed form">
+      <div class="o step" data-id="recomp"><b>recompress</b> approximately ↓</div>
+      <img class="o" data-id="rnd" src="apricot/tt_chain_product_rounded.png" alt="Recompressed tensor train">
+      <div class="o close" data-id="close">
         <h2>Where to Approximate in Neurosymbolic Inference?</h2>
         <div class="pipe">
           <span class="box"><b>1.</b> compile each factor</span><span class="ar">→</span>
           <span class="box"><b>2.</b> multiply</span><span class="ar">→</span>
           <span class="box"><b>3.</b> recompress</span>
         </div>
-        <div class="meta">Samy Badreddine · Emile van Krieken · Luciano Serafini · Antonio Vergari<br>
-          NeurIPS 2026</div>
+        <div class="meta">Samy Badreddine · Emile van Krieken · Luciano Serafini · Antonio Vergari<br>NeurIPS 2026</div>
       </div>
-    </div>
-
     </div>
   </div>
   <div class="nav">
@@ -169,32 +115,64 @@
 
 <script>
 (function(){
+// Each slide: caption + layout. Layout maps object id -> [centre x, centre y, width] in the 968×400 canvas
+// (width omitted for text). Objects shared by consecutive slides glide to their new place; others fade.
 var SLIDES=[
- {scene:"sceneSetup",txt:'A network predicts <i>n</i> = 3 concepts: the <span class="prob">traffic light</span> color, the presence of a <span class="prob">pedestrian</span>, and the <span class="prob">action</span> go/stop.<br>It must satisfy <span class="logic">red → stop</span> and <span class="logic">pedestrian → stop</span>.'},
- {scene:"sceneTensors",txt:'Tensor perspective: every possible assignment is a cell of an <i>n</i>-order tensor, holding the predicted <span class="prob">probability</span> and whether the <span class="logic">rules</span> hold.'},
- {scene:"sceneProduct",txt:'The inner product of these two tensors is the probability of satisfying the rule: it counts the probabilities assigned where the rules hold.<br>We want to maximize this quantity, but calculating it is <em>O(exp(n))</em>.'},
- {scene:"sceneTT",txt:'Using Tensor Trains to factorize each tensor under a rank budget, we can make the inner product <span class="teal">linear in <i>n</i></span>.'},
- {scene:"sceneTT",txt:'How to derive the TT for the rules? Difficult for high-order <i>n</i>. But we can exploit the structure of the formula.'},
- {scene:"sceneDecompose",txt:'Rules come as a conjunction of smaller, low-order parts: decompose each one separately.'},
- {scene:"sceneMultiply",txt:'Bottom-up compilation: multiply the TTs in closed form.'},
- {scene:"sceneCompile",txt:'Approximations: the product grows the TT rank, so <em>recompress</em> approximately when it grows too large.'},
- {scene:"sceneClose",txt:'<em>Where</em> the approximation enters matters a lot.'}
+ {txt:'A network predicts <i>n</i> = 3 concepts: the <span class="prob">traffic light</span> color, the presence of a <span class="prob">pedestrian</span>, and the <span class="prob">action</span> go/stop.<br>It must satisfy <span class="logic">red → stop</span> and <span class="logic">pedestrian → stop</span>.',
+  L:{street:[484,190,560]}},
+ {txt:'Tensor perspective: every possible assignment is a cell of an <i>n</i>-order tensor, holding the predicted <span class="prob">probability</span> and whether the <span class="logic">rules</span> hold.',
+  L:{street:[250,190,420], labP:[700,32], P:[700,118,360], labR:[700,212], Phi:[700,298,360]}},
+ {txt:'The inner product of these two tensors is the probability of satisfying the rule: it counts the probabilities assigned where the rules hold.<br>We want to maximize this quantity, but calculating it is <em>O(exp(n))</em>.',
+  L:{P:[190,98,310], star:[190,186], Phi:[190,276,310], eq:[405,186], prod:[690,186,460]}},
+ {txt:'Using Tensor Trains to factorize each tensor under a rank budget, we can make the inner product <span class="teal">linear in <i>n</i></span>.',
+  L:{labP:[484,22], P:[195,112,340], Psel:[195,112,340], arr1:[395,112], ttP:[660,112,380],
+     labR:[484,208], Phi:[195,298,340], Phisel:[195,298,340], arr2:[395,298], tt:[660,298,370]}},
+ {txt:'How to derive the TT for the rules? Difficult for high-order <i>n</i>. But we can exploit the structure of the formula.',
+  L:{labP:[484,22], P:[195,112,340], Psel:[195,112,340], arr1:[395,112], ttP:[660,112,380],
+     labR:[484,208], Phi:[195,298,340], Phisel:[195,298,340], arr2:[395,298], tt:[660,298,370]}},
+ {txt:'Rules come as a conjunction of smaller, low-order parts: decompose each one separately.',
+  L:{rule1:[260,18], phi1:[260,110,330], down1:[260,206], ttphi1:[260,296,270],
+     rule2:[720,18], phi2:[720,110,257], down2:[720,206], ttphi2:[720,296,259]}},
+ {txt:'Bottom-up compilation: multiply the TTs in closed form.',
+  L:{ttphi1:[300,78,250], star2:[484,78], ttphi2:[665,78,240], down3:[484,168], unr:[484,280,450]}},
+ {txt:'Approximations: the product grows the TT rank, so <em>recompress</em> approximately when it grows too large.',
+  L:{unr:[484,102,430], recomp:[484,222], rnd:[484,312,520]}},
+ {txt:'<em>Where</em> the approximation enters matters a lot.',
+  L:{close:[484,170]}}
 ];
-var step=0,dots=document.getElementById("dots");
+
+var canvas=document.getElementById("canvas"),OBJ={};
+canvas.querySelectorAll(".o").forEach(function(el){OBJ[el.dataset.id]=el;});
+function place(el,p){el.style.left=p[0]+"px";el.style.top=p[1]+"px";if(p.length>2)el.style.width=p[2]+"px";}
+
+var step=-1,dots=document.getElementById("dots"),cap=document.querySelector(".frametitle"),busy=false;
 SLIDES.forEach(function(){var d=document.createElement("div");d.className="dot";dots.appendChild(d);});
-function show(i){
-  step=i;var s=SLIDES[i];
-  document.getElementById("capTxt").innerHTML=s.txt;
-  document.getElementById("prev").disabled=(i===0);
+
+function apply(i,animate){
+  var prev=step>=0?SLIDES[step].L:{},next=SLIDES[i].L;
+  Object.keys(OBJ).forEach(function(id){
+    var el=OBJ[id],was=id in prev,is=id in next;
+    if(is&&was&&animate){                       // shared: glide to the new place
+      el.classList.remove("still");place(el,next[id]);el.style.transitionDelay="0s";
+    }else if(is){                               // entering: put it in place, then fade in after the move
+      el.classList.add("still");place(el,next[id]);el.style.opacity=0;void el.offsetWidth;
+      el.classList.remove("still");el.style.transitionDelay=animate?"calc(var(--move) * .55)":"0s";
+      el.style.opacity=1;
+    }else if(was){                              // leaving: fade out where it is
+      el.style.transitionDelay="0s";el.style.opacity=0;
+    }
+    if(is&&was)el.style.opacity=1;
+  });
+  step=i;
   for(var d=0;d<dots.children.length;d++)dots.children[d].className="dot"+(d===i?" on":"");
-  SLIDES.forEach(function(x){document.getElementById(x.scene).className="scene"+(x.scene===s.scene?" on":"");});
+  document.getElementById("prev").disabled=(i===0);
 }
-var transitioning=false,stageEl=document.querySelector(".stage");
-function go(i){if(transitioning||i<0||i>=SLIDES.length||i===step)return;transitioning=true;
-  var cls=SLIDES[i].scene===SLIDES[step].scene?"fadingcap":"fading";   // same figure: fade only the caption
-  stageEl.classList.add(cls);
-  setTimeout(function(){show(i);stageEl.classList.remove(cls);
-    setTimeout(function(){transitioning=false;},500);},500);}
+function go(i){
+  if(busy||i<0||i>=SLIDES.length||i===step)return;busy=true;
+  cap.classList.add("out");apply(i,true);
+  setTimeout(function(){document.getElementById("capTxt").innerHTML=SLIDES[i].txt;cap.classList.remove("out");},350);
+  setTimeout(function(){busy=false;},800);
+}
 document.getElementById("next").onclick=function(){go((step+1)%SLIDES.length);};
 document.getElementById("prev").onclick=function(){go(step-1);};
 window.addEventListener("keydown",function(e){if(e.key==="ArrowRight")document.getElementById("next").click();
@@ -202,7 +180,7 @@ window.addEventListener("keydown",function(e){if(e.key==="ArrowRight")document.g
 var deckEl=document.querySelector(".deck");
 function fit(){var sc=Math.min(innerWidth/1020,innerHeight/660);deckEl.style.transform="scale("+sc+")";}
 window.addEventListener("resize",fit);
-fit();show(0);
+fit();document.getElementById("capTxt").innerHTML=SLIDES[0].txt;apply(0,false);
 })();
 </script>
 </body>
