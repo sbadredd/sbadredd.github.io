@@ -172,9 +172,10 @@
 var SLIDES=[
  {scene:"sceneSetup",txt:'A network predicts <i>n</i> = 3 concepts: the <span class="prob">traffic light</span> color, the presence of a <span class="prob">pedestrian</span>, and the <span class="prob">action</span> go/stop.<br>It must satisfy <span class="logic">red → stop</span> and <span class="logic">pedestrian → stop</span>.'},
  {scene:"sceneTensors",txt:'Tensor perspective: every possible assignment is a cell of an <i>n</i>-order tensor, holding the predicted <span class="prob">probability</span> and whether the <span class="logic">rules</span> hold.'},
- {scene:"sceneProduct",txt:'The inner product of these two tensors is the probability of satisfying the rule: it counts the probabilities assigned to cells where the rules hold.<br>We want to maximize this quantity, but calculating it is <em>O(exp(n))</em>.'},
+ {scene:"sceneProduct",txt:'The inner product of these two tensors is the probability of satisfying the rule: it counts the probabilities assigned where the rules hold.<br>We want to maximize this quantity, but calculating it is <em>O(exp(n))</em>.'},
  {scene:"sceneTT",txt:'Using Tensor Trains to factorize each tensor under a rank budget, we can make the inner product <span class="teal">linear in <i>n</i></span>.'},
- {scene:"sceneDecompose",txt:'How to derive the TT for the rules? Difficult for high-order <i>n</i>.<br>However, rules come as a conjunction of smaller, low-order parts: decompose each one separately.'},
+ {scene:"sceneTT",txt:'How to derive the TT for the rules? Difficult for high-order <i>n</i>. But we can exploit the structure of the formula.'},
+ {scene:"sceneDecompose",txt:'Rules come as a conjunction of smaller, low-order parts: decompose each one separately.'},
  {scene:"sceneMultiply",txt:'Bottom-up compilation: multiply the TTs in closed form.'},
  {scene:"sceneCompile",txt:'Approximations: the product grows the TT rank, so <em>recompress</em> approximately when it grows too large.'},
  {scene:"sceneClose",txt:'<em>Where</em> the approximation enters matters a lot.'}
