@@ -22,7 +22,7 @@ In our new work **APRICOT**, we unify existing approaches under a three-step bot
 
 <div class="row justify-content-center">
     <div class="col-12">
-        <iframe src="{{ '/assets/html/apricot.html' | relative_url }}?v=magic2"
+        <iframe src="{{ '/assets/html/apricot.html' | relative_url }}?v=magic3"
                 frameborder="0"
                 scrolling="no"
                 style="width: 100%; aspect-ratio: 1020 / 660; border: none;"
