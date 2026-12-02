@@ -76,17 +76,27 @@
     </div>
 
     <div class="scene" id="sceneTensors">
-      <div class="row">
-        <div class="col"><div class="lab prob">Probabilities</div>
-          <img src="apricot/dense_P.png" alt="Probability tensor over traffic light, pedestrian and action" style="width:420px"></div>
-        <div class="op">×</div>
-        <div class="col"><div class="lab logic">Rules</div>
-          <img src="apricot/dense_Phi.png" alt="Rules tensor: 1 where both rules hold, 0 elsewhere" style="width:420px"></div>
+      <div class="row" style="gap:40px">
+        <img class="photo" src="apricot/street.png" alt="Street scene with detected traffic lights and a pedestrian" style="width:420px">
+        <div class="col" style="gap:10px">
+          <div class="lab prob">Probabilities</div>
+          <img src="apricot/dense_P.png" alt="Probability tensor over traffic light, pedestrian and action" style="width:360px">
+          <div class="lab logic">Rules</div>
+          <img src="apricot/dense_Phi.png" alt="Rules tensor: 1 where both rules hold, 0 elsewhere" style="width:360px">
+        </div>
       </div>
     </div>
 
     <div class="scene" id="sceneProduct">
-      <img src="apricot/dense_P_times_Phi.png" alt="Product tensor: only the cells that satisfy the rules keep their probability" style="width:640px">
+      <div class="row" style="gap:26px">
+        <div class="col" style="gap:4px">
+          <img src="apricot/dense_P.png" alt="Probability tensor" style="width:310px">
+          <div class="op">*</div>
+          <img src="apricot/dense_Phi.png" alt="Rules tensor" style="width:310px">
+        </div>
+        <div class="op">=</div>
+        <img src="apricot/dense_P_times_Phi.png" alt="Product tensor: only the cells that satisfy the rules keep their probability" style="width:460px">
+      </div>
     </div>
 
     <div class="scene" id="sceneTT">
@@ -119,7 +129,7 @@
       <div class="col" style="gap:12px">
         <div class="row" style="gap:18px">
           <img src="apricot/tt_chain_phi1.png" alt="Tensor train of red implies stop" style="width:250px">
-          <div class="op">⊙</div>
+          <div class="op">*</div>
           <img src="apricot/tt_chain_phi2.png" alt="Tensor train of pedestrian implies stop" style="width:240px">
         </div>
         <div class="down">↓</div>
@@ -160,9 +170,9 @@
 <script>
 (function(){
 var SLIDES=[
- {scene:"sceneSetup",txt:'A network predicts <i>n</i> = 3 concepts: the <span class="prob">traffic light</span> color, the presence of a <span class="prob">pedestrian</span>, and the <span class="prob">action</span> go/stop. It must satisfy <span class="logic">red → stop</span> and <span class="logic">pedestrian → stop</span>.'},
+ {scene:"sceneSetup",txt:'A network predicts <i>n</i> = 3 concepts: the <span class="prob">traffic light</span> color, the presence of a <span class="prob">pedestrian</span>, and the <span class="prob">action</span> go/stop.<br>It must satisfy <span class="logic">red → stop</span> and <span class="logic">pedestrian → stop</span>.'},
  {scene:"sceneTensors",txt:'Tensor perspective: every possible assignment is a cell of an <i>n</i>-order tensor, holding the predicted <span class="prob">probability</span> and whether the <span class="logic">rules</span> hold.'},
- {scene:"sceneProduct",txt:'The inner product of these two tensors is the probability of satisfying the rule: it counts the probabilities assigned to cells where the rules hold, which we want to maximize.<br>However, with <i>n</i> concepts, this is <em>O(exp(n))</em>.'},
+ {scene:"sceneProduct",txt:'The inner product of these two tensors is the probability of satisfying the rule: it counts the probabilities assigned to cells where the rules hold.<br>We want to maximize this quantity, but calculating it is <em>O(exp(n))</em>.'},
  {scene:"sceneTT",txt:'Using Tensor Trains to factorize each tensor under a rank budget, we can make the inner product <span class="teal">linear in <i>n</i></span>.'},
  {scene:"sceneDecompose",txt:'How to derive the TT for the rules? Difficult for high-order <i>n</i>.<br>However, rules come as a conjunction of smaller, low-order parts: decompose each one separately.'},
  {scene:"sceneMultiply",txt:'Bottom-up compilation: multiply the TTs in closed form.'},
