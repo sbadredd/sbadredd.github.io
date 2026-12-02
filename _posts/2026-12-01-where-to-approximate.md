@@ -10,6 +10,8 @@ related_posts: false
 
 **Accepted at NeurIPS 2026.** Full paper: [arxiv.org/abs/2611.13862](https://arxiv.org/abs/2611.13862v1)
 
+> **TL;DR:** Using circuits and Tensor Trains (TTs), we build NeSy _approximate compilers_ that scale to problems previously out of reach.
+
 Probabilistic reasoning with neural networks and constraints is crucial, but very hard! Can we find a compromise between computational cost and expressiveness?
 
 Neurosymbolic AI often involves intractable logical queries. The usual solution is to compile the logical formula into a circuit that can answer queries efficiently. And when there are many constraints, to multiply their respective circuits bottom-up into one.
@@ -27,3 +29,13 @@ In our new work, we unify existing approaches under a three-step bottom-up compi
                 title="Where to approximate in neurosymbolic inference: slides"></iframe>
     </div>
 </div>
+
+### Poster
+
+<a href="{{ '/assets/pdf/apricot-neurips2026-poster.pdf' | relative_url }}">
+  <img src="{{ '/assets/img/apricot-neurips2026-poster.jpg' | relative_url }}"
+       alt="NeurIPS 2026 poster: Where to Approximate in Neurosymbolic Inference?"
+       class="img-fluid rounded z-depth-1" style="width: 100%;">
+</a>
+
+Click the poster for the full-resolution PDF.
