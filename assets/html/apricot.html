@@ -71,22 +71,22 @@
     <div class="canvas" id="canvas">
       <img class="o photo" data-id="street" src="apricot/street.png" alt="Street scene with detected traffic lights and a pedestrian">
       <div class="o lab prob" data-id="labP">Probabilities</div>
-      <div class="o lab logic" data-id="labR">Rules</div>
+      <div class="o lab logic" data-id="labR">Constraints</div>
       <img class="o" data-id="P" src="apricot/dense_P.png" alt="Probability tensor over traffic light, pedestrian and action">
       <img class="o" data-id="Psel" src="apricot/dense_P_sel.png" alt="">
-      <img class="o" data-id="Phi" src="apricot/dense_Phi.png" alt="Rules tensor: 1 where both rules hold, 0 elsewhere">
+      <img class="o" data-id="Phi" src="apricot/dense_Phi.png" alt="Constraints tensor: 1 where both constraints hold, 0 elsewhere">
       <img class="o" data-id="Phisel" src="apricot/dense_Phi_sel.png" alt="">
       <div class="o op" data-id="star">*</div>
       <div class="o op" data-id="eq">=</div>
-      <img class="o" data-id="prod" src="apricot/dense_P_times_Phi.png" alt="Product tensor: only the cells that satisfy the rules keep their probability">
+      <img class="o" data-id="prod" src="apricot/dense_P_times_Phi.png" alt="Product tensor: only the cells that satisfy the constraints keep their probability">
       <div class="o op" data-id="arr1">→</div>
       <div class="o op" data-id="arr2">→</div>
       <img class="o" data-id="ttP" src="apricot/tt_chain_P.png" alt="Rank-1 tensor train of the probabilities, at (red, pedestrian, go)">
-      <img class="o" data-id="tt" src="apricot/tt_chain.png" alt="Rank-2 tensor train of the rules, at (red, pedestrian, go)">
+      <img class="o" data-id="tt" src="apricot/tt_chain.png" alt="Rank-2 tensor train of the constraints, at (red, pedestrian, go)">
       <div class="o lab logic" data-id="rule1">red → stop</div>
       <div class="o lab logic" data-id="rule2">pedestrian → stop</div>
-      <img class="o" data-id="phi1" src="apricot/phi1.png" alt="Rule red implies stop as a 0/1 table">
-      <img class="o" data-id="phi2" src="apricot/phi2.png" alt="Rule pedestrian implies stop as a 0/1 table">
+      <img class="o" data-id="phi1" src="apricot/phi1.png" alt="Constraint red implies stop as a 0/1 table">
+      <img class="o" data-id="phi2" src="apricot/phi2.png" alt="Constraint pedestrian implies stop as a 0/1 table">
       <div class="o down" data-id="down1">↓</div>
       <div class="o down" data-id="down2">↓</div>
       <img class="o" data-id="ttphi1" src="apricot/tt_chain_phi1.png" alt="Tensor train of red implies stop">
@@ -120,17 +120,17 @@
 var SLIDES=[
  {txt:'A network predicts <i>n</i> = 3 concepts: the <span class="prob">traffic light</span> color, the presence of a <span class="prob">pedestrian</span>, and the <span class="prob">action</span> go/stop.<br>It must satisfy <span class="logic">red → stop</span> and <span class="logic">pedestrian → stop</span>.',
   L:{street:[484,190,560]}},
- {txt:'Tensor perspective: every possible assignment is a cell of an <i>n</i>-order tensor, holding the predicted <span class="prob">probability</span> and whether the <span class="logic">rules</span> hold.',
+ {txt:'Tensor perspective: every possible assignment is a cell of an <i>n</i>-order tensor, holding the predicted <span class="prob">probability</span> and whether the <span class="logic">constraints</span> hold.',
   L:{street:[250,190,420], labP:[700,32], P:[700,118,360], labR:[700,212], Phi:[700,298,360]}},
- {txt:'The inner product of these two tensors is the probability of satisfying the rule: it counts the probabilities assigned where the rules hold.<br>We want to maximize this quantity, but calculating it is <em>O(exp(n))</em>.',
+ {txt:'The inner product of these two tensors is the probability of satisfying the constraints: it counts the probabilities assigned where the constraints hold.<br>We want to maximize this quantity, but calculating it is <em>O(exp(n))</em>.',
   L:{P:[190,98,310], star:[190,186], Phi:[190,276,310], eq:[405,186], prod:[690,186,460]}},
  {txt:'Using Tensor Trains to factorize each tensor under a rank budget, we can make the inner product <span class="teal">linear in <i>n</i></span>.',
   L:{labP:[484,22], P:[195,112,340], Psel:[195,112,340], arr1:[395,112], ttP:[660,112,380],
      labR:[484,208], Phi:[195,298,340], Phisel:[195,298,340], arr2:[395,298], tt:[660,298,370]}},
- {txt:'How to derive the TT for the rules? Difficult for high-order <i>n</i>. But we can exploit the structure of the formula.',
+ {txt:'How to derive the TT for the constraints? Difficult for high-order <i>n</i>. But we can exploit the structure of the formula.',
   L:{labP:[484,22], P:[195,112,340], Psel:[195,112,340], arr1:[395,112], ttP:[660,112,380],
      labR:[484,208], Phi:[195,298,340], Phisel:[195,298,340], arr2:[395,298], tt:[660,298,370]}},
- {txt:'Rules come as a conjunction of smaller, low-order parts: decompose each one separately.',
+ {txt:'Constraints come as a conjunction of smaller, low-order parts: decompose each one separately.',
   L:{rule1:[260,18], phi1:[260,110,330], down1:[260,206], ttphi1:[260,296,270],
      rule2:[720,18], phi2:[720,110,257], down2:[720,206], ttphi2:[720,296,259]}},
  {txt:'Bottom-up compilation: multiply the TTs in closed form.',
