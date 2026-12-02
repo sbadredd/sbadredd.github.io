@@ -30,7 +30,7 @@
   .prob{color:var(--prob)} .logic{color:var(--logic)} .teal{color:var(--teal)}
   .scenes{flex:0 0 auto;height:400px;position:relative;overflow:hidden}
   .frametitle,.scenes{transition:opacity .5s ease}
-  .stage.fading .frametitle,.stage.fading .scenes{opacity:0}
+  .stage.fading .frametitle,.stage.fading .scenes,.stage.fadingcap .frametitle{opacity:0}
   .scene{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:10px 40px 40px}
   .scene.on{display:flex}
   .scene img{display:block;height:auto}
@@ -191,8 +191,9 @@ function show(i){
 }
 var transitioning=false,stageEl=document.querySelector(".stage");
 function go(i){if(transitioning||i<0||i>=SLIDES.length||i===step)return;transitioning=true;
-  stageEl.classList.add("fading");
-  setTimeout(function(){show(i);stageEl.classList.remove("fading");
+  var cls=SLIDES[i].scene===SLIDES[step].scene?"fadingcap":"fading";   // same figure: fade only the caption
+  stageEl.classList.add(cls);
+  setTimeout(function(){show(i);stageEl.classList.remove(cls);
     setTimeout(function(){transitioning=false;},500);},500);}
 document.getElementById("next").onclick=function(){go((step+1)%SLIDES.length);};
 document.getElementById("prev").onclick=function(){go(step-1);};
