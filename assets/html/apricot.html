@@ -13,7 +13,7 @@
     --line:#E4E4E8; --line2:#C7C7CE;
     --pink:#C02879; --teal:#13A088; --prob:#3462B3; --logic:#B13877;
     --font:"Montserrat",system-ui,sans-serif;
-    --move:.75s; --fade:.35s;
+    --move:2s; --fade:.6s;
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
@@ -170,8 +170,8 @@ function apply(i,animate){
 function go(i){
   if(busy||i<0||i>=SLIDES.length||i===step)return;busy=true;
   cap.classList.add("out");apply(i,true);
-  setTimeout(function(){document.getElementById("capTxt").innerHTML=SLIDES[i].txt;cap.classList.remove("out");},350);
-  setTimeout(function(){busy=false;},800);
+  setTimeout(function(){document.getElementById("capTxt").innerHTML=SLIDES[i].txt;cap.classList.remove("out");},600);
+  setTimeout(function(){busy=false;},2100);
 }
 document.getElementById("next").onclick=function(){go((step+1)%SLIDES.length);};
 document.getElementById("prev").onclick=function(){go(step-1);};
