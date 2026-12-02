@@ -23,7 +23,7 @@
     transform-origin:center center}
   .stage{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;
     overflow:hidden;min-height:470px;display:flex;flex-direction:column;justify-content:center;position:relative}
-  .frametitle{font-size:24px;font-weight:600;line-height:1.4;text-align:center;
+  .frametitle{font-size:22px;font-weight:600;line-height:1.4;text-align:center;
     flex:0 0 auto;height:140px;padding:6px 52px 14px;display:flex;align-items:flex-end;justify-content:center}
   .frametitle>div{width:100%}
   .frametitle em{font-style:normal;font-weight:600;color:var(--pink)}
@@ -43,6 +43,9 @@
   .step{font-size:16px;font-weight:600;color:var(--muted)}
   .step b{color:var(--teal)}
   .photo{border-radius:10px;border:1px solid var(--line)}
+  .grid3{display:grid;grid-template-columns:auto auto auto;align-items:center;justify-items:center;column-gap:28px;row-gap:6px}
+  .grid3 .lab{grid-column:1 / span 3}
+  .sel{color:#F28C00}
 
   .close{text-align:center;padding:10px 24px 30px}
   .close h2{font-size:24px;font-weight:600;margin:0 0 18px}
@@ -87,11 +90,15 @@
     </div>
 
     <div class="scene" id="sceneTT">
-      <div class="col" style="gap:14px">
-        <div class="col"><div class="lab prob">Probabilities</div>
-          <img src="apricot/tt_chain_P.png" alt="Rank-1 tensor train of the probabilities" style="width:440px"></div>
-        <div class="col"><div class="lab logic">Rules</div>
-          <img src="apricot/tt_chain.png" alt="Rank-2 tensor train of the rules" style="width:430px"></div>
+      <div class="grid3">
+        <div class="lab prob">Probabilities</div>
+        <img src="apricot/dense_P_sel.png" alt="Probability tensor with the cell (red, pedestrian, go) highlighted" style="width:340px">
+        <div class="op">→</div>
+        <img src="apricot/tt_chain_P.png" alt="Rank-1 tensor train of the probabilities, evaluated at (red, pedestrian, go)" style="width:380px">
+        <div class="lab logic">Rules</div>
+        <img src="apricot/dense_Phi_sel.png" alt="Rules tensor with the cell (red, pedestrian, go) highlighted" style="width:340px">
+        <div class="op">→</div>
+        <img src="apricot/tt_chain.png" alt="Rank-2 tensor train of the rules, evaluated at (red, pedestrian, go)" style="width:370px">
       </div>
     </div>
 
@@ -108,12 +115,23 @@
       </div>
     </div>
 
+    <div class="scene" id="sceneMultiply">
+      <div class="col" style="gap:12px">
+        <div class="row" style="gap:18px">
+          <img src="apricot/tt_chain_phi1.png" alt="Tensor train of red implies stop" style="width:250px">
+          <div class="op">⊙</div>
+          <img src="apricot/tt_chain_phi2.png" alt="Tensor train of pedestrian implies stop" style="width:240px">
+        </div>
+        <div class="down">↓</div>
+        <img src="apricot/tt_chain_product_unrounded.png" alt="Product tensor train, computed in closed form" style="width:470px">
+      </div>
+    </div>
+
     <div class="scene" id="sceneCompile">
       <div class="col" style="gap:10px">
-        <div class="step"><b>multiply</b> in closed form: the matrices grow</div>
         <img src="apricot/tt_chain_product_unrounded.png" alt="Product of the two rule tensor trains, before recompression" style="width:440px">
         <div class="down">↓</div>
-        <div class="step"><b>recompress</b>: small again</div>
+        <div class="step"><b>recompress</b> approximately</div>
         <img src="apricot/tt_chain_product_rounded.png" alt="Recompressed tensor train" style="width:547px">
       </div>
     </div>
@@ -127,7 +145,7 @@
           <span class="box"><b>3.</b> recompress</span>
         </div>
         <div class="meta">Samy Badreddine · Emile van Krieken · Luciano Serafini · Antonio Vergari<br>
-          CoLoRAI workshop at ICML 2026</div>
+          NeurIPS 2026</div>
       </div>
     </div>
 
@@ -142,12 +160,13 @@
 <script>
 (function(){
 var SLIDES=[
- {scene:"sceneSetup",txt:'A network predicts the <span class="prob">traffic light</span>, a <span class="prob">pedestrian</span> and the <span class="prob">action</span>. It must satisfy <span class="logic">red → stop</span> and <span class="logic">pedestrian → stop</span>.'},
- {scene:"sceneTensors",txt:'Tensor perspective: every combination of concepts is a cell, holding a <span class="prob">probability</span> or whether the <span class="logic">rules</span> hold.'},
- {scene:"sceneProduct",txt:'Only the worlds that satisfy the rules survive. Their inner product is the probability the rules hold, but with <em>n</em> concepts it costs <em>O(exp(n))</em>.'},
- {scene:"sceneTT",txt:'Tensor Trains factorise each tensor into a chain of small matrices. The inner product becomes <span class="teal">linear in <i>n</i></span>.'},
- {scene:"sceneDecompose",txt:'But how do we get the rules’ Tensor Train? Rules come in <span class="teal">small pieces</span>: decompose each one separately.'},
- {scene:"sceneCompile",txt:'Bottom-up compilation: multiply the TTs in closed form, then <em>recompress</em> the product, approximately when it grows too large.'},
+ {scene:"sceneSetup",txt:'A network predicts <i>n</i> = 3 concepts: the <span class="prob">traffic light</span> color, the presence of a <span class="prob">pedestrian</span>, and the <span class="prob">action</span> go/stop. It must satisfy <span class="logic">red → stop</span> and <span class="logic">pedestrian → stop</span>.'},
+ {scene:"sceneTensors",txt:'Tensor perspective: every possible assignment is a cell of an <i>n</i>-order tensor, holding the predicted <span class="prob">probability</span> and whether the <span class="logic">rules</span> hold.'},
+ {scene:"sceneProduct",txt:'The inner product of these two tensors is the probability of satisfying the rule: it counts the probabilities assigned to cells where the rules hold, which we want to maximize.<br>However, with <i>n</i> concepts, this is <em>O(exp(n))</em>.'},
+ {scene:"sceneTT",txt:'Using Tensor Trains to factorize each tensor under a rank budget, we can make the inner product <span class="teal">linear in <i>n</i></span>.'},
+ {scene:"sceneDecompose",txt:'How to derive the TT for the rules? Difficult for high-order <i>n</i>.<br>However, rules come as a conjunction of smaller, low-order parts: decompose each one separately.'},
+ {scene:"sceneMultiply",txt:'Bottom-up compilation: multiply the TTs in closed form.'},
+ {scene:"sceneCompile",txt:'Approximations: the product grows the TT rank, so <em>recompress</em> approximately when it grows too large.'},
  {scene:"sceneClose",txt:'<em>Where</em> the approximation enters matters a lot.'}
 ];
 var step=0,dots=document.getElementById("dots");
