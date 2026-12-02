@@ -18,7 +18,7 @@ Neurosymbolic AI often involves intractable logical queries. The usual solution 
 
 Circuits are powerful but quickly blow up in size. We can scale them to the largest problems with approximations, but _where_ the approximation enters matters a lot.
 
-In our new work, we unify existing approaches under a three-step bottom-up compilation pipeline. Then we instantiate two steps with Tensor Train decompositions, deriving new pipelines that exactly multiply approximate circuits and recompress their products via SVD- or interpolation-based techniques.
+In our new work **APRICOT**, we unify existing approaches under a three-step bottom-up compilation pipeline. Then we instantiate two steps with Tensor Train decompositions, deriving new pipelines that multiply approximate circuits and recompress their products via SVD- or interpolation-based techniques.
 
 <div class="row justify-content-center">
     <div class="col-12">
