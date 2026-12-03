@@ -22,6 +22,8 @@
   selected={true},
   year={2022},
   code = {https://github.com/logictensornetworks/logictensornetworks},
+  award = {[AIJ Prominent Paper Award 2026](https://aij.ijcai.org/aij-awards-list-of-previous-winners/)},
+  award_name = {AIJ Prominent Paper Award 2026},
   abstract={Artificial Intelligence agents are required to learn from their surroundings and to reason about the knowledge that has been learned in order to make decisions. While state-of-the-art learning from data typically uses sub-symbolic distributed representations, reasoning is normally useful at a higher level of abstraction with the use of a first-order logic language for knowledge representation. As a result, attempts at combining symbolic AI and neural computation into neural-symbolic systems have been on the increase. In this paper, we present Logic Tensor Networks (LTN), a neurosymbolic formalism and computational model that supports learning and reasoning through the introduction of a many-valued, end-to-end differentiable first-order logic called Real Logic as a representation language for deep learning. We show that LTN provides a uniform language for the specification and the computation of several AI tasks such as data clustering, multi-label classification, relational learning, query answering, semi-supervised learning, regression and embedding learning. We implement and illustrate each of the above tasks with a number of simple explanatory examples using TensorFlow 2.},
   publisher={Elsevier}
 }
@@ -107,8 +109,23 @@
   eprinttype = {arxiv},
   arxiv = {2506.22271},
   html={https://icml.cc/virtual/2026/poster/64561},
+  blog = {https://sbadredd.github.io/blog/2026/icml-link-prediction/},
   abstract = {Many knowledge graph embedding (KGE) models for link prediction use powerful encoders. However, they often rely on a simple hidden vector-matrix multiplication to score subject-relation queries against candidate object entities. When the number of entities is larger than the model's embedding dimension, which is often the case in practice by several orders of magnitude, we have a linear output layer with a rank bottleneck. Such bottlenecked layers limit model expressivity. We investigate both theoretically and empirically how rank bottlenecks affect KGEs. We find that, by limiting the set of feasible predictions, rank bottlenecks hurt the ranking accuracy and distribution fidelity of scores. Inspired by the language modelling literature, we propose KGE-MoS, a mixture-based output layer to break rank bottlenecks in many KGEs. Our experiments show that KGE-MoS improves ranking performance of KGE models on large-scale datasets at a low parameter cost.},
   selected={true}
+}
+
+@inproceedings{badreddine2026whereneurips,
+  abbr = {NeurIPS},
+  title = {Where to Approximate in Neurosymbolic Inference?},
+  author = {Badreddine, Samy and {van Krieken}, Emile and Serafini, Luciano and Vergari, Antonio},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2026},
+  eprint = {2611.13862},
+  eprinttype = {arxiv},
+  arxiv = {2611.13862},
+  blog = {https://sbadredd.github.io/blog/2026/where-to-approximate/},
+  poster = {apricot-neurips2026-poster.pdf},
+  selected = {true}
 }
 
 @inproceedings{badreddine2026where,
@@ -118,7 +135,7 @@
   booktitle = {The 2nd Workshop on Connecting Low-rank Representations in AI (CoLoRAI) at the International Conference on Machine Learning (ICML)},
   year = {2026},
   html = {https://grigoris.ece.wisc.edu/workshops/colorai-icml-2026/},
-  selected = {true}
+  selected = {false}
 }
 
 @inproceedings{uller2024,
